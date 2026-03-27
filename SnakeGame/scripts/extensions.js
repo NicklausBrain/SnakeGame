@@ -1,13 +1,14 @@
 ﻿Function.prototype.extends = function (Parent) {
+	var Child = this;
 	var F = function () { };
 	F.prototype = Parent.prototype;
-	this.prototype = new F();
-	this.prototype.constructor = this;
-	this.super = Parent.prototype;
+	Child.prototype = new F();
+	Child.prototype.constructor = Child;
+	Child.super = Parent.prototype;
 };
 
-// IE function objects does not support name property
-if (!Function.constructor.name) {
+// IE11 and below does not support Function.prototype.name
+if (!("name" in Function.prototype)) {
 	Object.defineProperty(Function.prototype, 'name', {
 		get: function () {
 			var fnString = this.toString();
@@ -31,9 +32,6 @@ Math.randomInt = function (min, max) {
 };
 
 Array.prototype.any = function () {
-	if (this.length > 0) {
-		console.log('!!!');//DEBUG
-	}
 	return this.length > 0;
 };
 
